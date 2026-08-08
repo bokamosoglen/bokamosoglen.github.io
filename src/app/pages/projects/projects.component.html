@@ -1,0 +1,44 @@
+<section class="page-head">
+  <div class="container">
+    <span class="tag">Portfolio</span>
+    <h1>Projects</h1>
+    <p class="muted">Selected work across collaboration, e-commerce and DevOps.</p>
+
+    <div class="filters" role="tablist" aria-label="Filter projects">
+      @for (cat of categories(); track cat) {
+        <button
+          class="filter-chip"
+          [class.active]="filter() === cat"
+          (click)="setFilter(cat)"
+        >
+          {{ cat }}
+        </button>
+      }
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="projects-grid">
+      @for (project of visible(); track project.id) {
+        <a [routerLink]="['/projects', project.slug]" class="project-card glass">
+          <div class="card-top" [style.background]="project.color">
+            <span class="card-category">{{ project.category }}</span>
+            <span class="card-title">{{ project.title }}</span>
+            <span class="card-tagline">{{ project.tagline }}</span>
+          </div>
+          <div class="card-body">
+            <p>{{ project.description }}</p>
+            <div class="card-tech">
+              @for (t of project.tech.slice(0, 4); track t) {
+                <span class="chip">{{ t }}</span>
+              }
+            </div>
+            <span class="card-link">View case study →</span>
+          </div>
+        </a>
+      }
+    </div>
+  </div>
+</section>

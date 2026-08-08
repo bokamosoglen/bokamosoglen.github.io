@@ -1,0 +1,103 @@
+<section class="page-head">
+  <div class="container">
+    <span class="tag">Contact</span>
+    <h1>Get In Touch</h1>
+    <p class="muted">
+      Have a project in mind, a role to fill, or just want to say hello? My inbox is open.
+    </p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="layout">
+      <div class="glass form-card">
+        @if (status() === 'sent') {
+          <div class="success">
+            <h2>Message sent</h2>
+            <p class="muted">Thanks for reaching out — I'll get back to you as soon as I can.</p>
+          </div>
+        } @else {
+          <form (ngSubmit)="submit()" #form="ngForm">
+            <div class="field">
+              <label for="name">Name</label>
+              <input
+                id="name"
+                type="text"
+                [ngModel]="name()"
+                (ngModelChange)="name.set($event)"
+                name="name"
+                required
+                autocomplete="name"
+              />
+            </div>
+            <div class="field">
+              <label for="email">Email</label>
+              <input
+                id="email"
+                type="email"
+                [ngModel]="email()"
+                (ngModelChange)="email.set($event)"
+                name="email"
+                required
+                autocomplete="email"
+              />
+            </div>
+            <div class="field">
+              <label for="subject">Subject</label>
+              <input
+                id="subject"
+                type="text"
+                [ngModel]="subject()"
+                (ngModelChange)="subject.set($event)"
+                name="subject"
+              />
+            </div>
+            <div class="field">
+              <label for="message">Message</label>
+              <textarea
+                id="message"
+                [ngModel]="message()"
+                (ngModelChange)="message.set($event)"
+                name="message"
+                rows="5"
+                required
+              ></textarea>
+            </div>
+
+            @if (status() === 'error') {
+              <p class="error">Something went wrong sending your message. Please try again.</p>
+            }
+
+            <button type="submit" class="btn btn-primary" [disabled]="status() === 'sending'">
+              {{ status() === 'sending' ? 'Sending…' : 'Send Message' }}
+            </button>
+          </form>
+        }
+      </div>
+
+      <aside class="aside">
+        <div class="glass panel">
+          <h3>Direct</h3>
+          <p>
+            <a [href]="'mailto:' + profile.email">{{ profile.email }}</a>
+          </p>
+          <p>
+            <a [href]="profile.whatsapp" target="_blank" rel="noopener">WhatsApp me</a>
+          </p>
+        </div>
+
+        <div class="glass panel">
+          <h3>Elsewhere</h3>
+          <p><a [href]="profile.github" target="_blank" rel="noopener">GitHub</a></p>
+          <p><a [href]="profile.linkedin" target="_blank" rel="noopener">LinkedIn</a></p>
+        </div>
+
+        <div class="glass panel">
+          <h3>Location</h3>
+          <p class="muted">{{ profile.location }}</p>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>

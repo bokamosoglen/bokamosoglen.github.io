@@ -1,0 +1,90 @@
+<section class="page-head">
+  <div class="container">
+    <span class="tag">About Me</span>
+    <h1>About</h1>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="layout">
+      <div class="bio">
+        <h2>{{ profile.name }}</h2>
+        <h3 class="role">{{ profile.tagline }}</h3>
+        <p>{{ profile.bio }}</p>
+        <p class="muted">
+          Based in {{ profile.location }}, I work across the full stack — turning
+          ideas into polished products that users love and that hold up under real traffic.
+        </p>
+        <div class="actions">
+          <a routerLink="/contact" class="btn btn-primary">Let's Talk</a>
+          <a [href]="profile.linkedin" target="_blank" rel="noopener" class="btn btn-ghost">LinkedIn</a>
+        </div>
+      </div>
+
+      <div class="glass card">
+        <h3>Core Skills</h3>
+        <div class="skill-list">
+          @for (skill of skills(); track skill.id) {
+            <div class="skill">
+              <div class="skill-row">
+                <span class="skill-name">{{ skill.name }}</span>
+                <span class="skill-cat">{{ skill.category }}</span>
+              </div>
+              <div class="skill-bar">
+                <div class="skill-fill" [style.width.%]="skill.level"></div>
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-head">
+      <span class="tag">Career</span>
+      <h2>Experience</h2>
+    </div>
+
+    <div class="timeline">
+      @for (job of experience(); track job.id) {
+        <article class="glass timeline-item">
+          <div class="timeline-head">
+            <h3>{{ job.role }}</h3>
+            <span class="period">{{ job.company }} • {{ job.period }}</span>
+          </div>
+          <p>{{ job.description }}</p>
+          <div class="chip-row">
+            @for (t of job.tech; track t) {
+              <span class="chip">{{ t }}</span>
+            }
+          </div>
+        </article>
+      }
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <span class="tag">Learning</span>
+      <h2>Education</h2>
+    </div>
+
+    <div class="timeline">
+      @for (edu of education(); track edu.id) {
+        <article class="glass timeline-item">
+          <div class="timeline-head">
+            <h3>{{ edu.school }}</h3>
+            <span class="period">{{ edu.qualification }} • {{ edu.period }}</span>
+          </div>
+          <p>{{ edu.description }}</p>
+        </article>
+      }
+    </div>
+  </div>
+</section>

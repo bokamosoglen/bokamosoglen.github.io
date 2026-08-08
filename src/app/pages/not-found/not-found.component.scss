@@ -1,0 +1,13 @@
+.nf {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 70vh;
+  padding: 40px 24px;
+}
+
+.code {
+  font-size: clamp(4rem, 14vw, 8rem);
+  color: var(--accent);
+  margin-bottom: 8px;
+}

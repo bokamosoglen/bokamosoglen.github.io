@@ -1,0 +1,35 @@
+<header class="navbar">
+  <div class="container navbar-inner">
+    <a routerLink="/" class="brand" (click)="close()">
+      <span class="brand-name">Bokamoso Glen</span>
+      <span class="brand-tag">by Glen Tech</span>
+    </a>
+
+    <button
+      class="hamburger"
+      [attr.aria-expanded]="menuOpen()"
+      aria-label="Toggle navigation"
+      (click)="toggle()"
+    >
+      <span class="bar"></span>
+      <span class="bar"></span>
+      <span class="bar"></span>
+    </button>
+
+    <nav class="nav" [class.open]="menuOpen()" aria-label="Main navigation">
+      @for (link of links; track link.path) {
+        <a
+          [routerLink]="link.path"
+          [routerLinkActiveOptions]="{ exact: !!link.exact }"
+          routerLinkActive="active"
+          (click)="close()"
+        >
+          {{ link.label }}
+        </a>
+      }
+      <a routerLink="/contact" routerLinkActive="active" (click)="close()" class="btn btn-primary nav-cta">
+        Hire Me
+      </a>
+    </nav>
+  </div>
+</header>

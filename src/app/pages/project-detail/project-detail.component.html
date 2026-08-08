@@ -1,0 +1,78 @@
+@if (project(); as p) {
+  <section class="detail-head" [style.background]="p.color">
+    <div class="container">
+      <a routerLink="/projects" class="back-link">← All projects</a>
+      <span class="tag">{{ p.category }}</span>
+      <h1>{{ p.title }}</h1>
+      <p class="tagline">{{ p.tagline }}</p>
+      <div class="tech-list">
+        @for (t of p.tech; track t) {
+          <span class="chip">{{ t }}</span>
+        }
+      </div>
+      <div class="links">
+        @if (p.links.demo) {
+          <a [href]="p.links.demo" target="_blank" rel="noopener" class="btn btn-primary">Live Demo</a>
+        }
+        @if (p.links.repo) {
+          <a [href]="p.links.repo" target="_blank" rel="noopener" class="btn btn-ghost">Source Code</a>
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="layout">
+        <div class="content">
+          <h2>Overview</h2>
+          <p>{{ p.longDescription ?? p.description }}</p>
+
+          @if (p.features?.length) {
+            <h2>Key Features</h2>
+            <ul class="features">
+              @for (f of p.features; track f) {
+                <li>{{ f }}</li>
+              }
+            </ul>
+          }
+        </div>
+
+        <aside class="sidebar">
+          @if (p.highlights?.length) {
+            <div class="glass panel">
+              <h3>Impact</h3>
+              @for (h of p.highlights; track h.label) {
+                <div class="stat">
+                  <span class="stat-value">{{ h.value }}</span>
+                  <span class="stat-label">{{ h.label }}</span>
+                </div>
+              }
+            </div>
+          }
+
+          <div class="glass panel">
+            <h3>Tech Stack</h3>
+            <div class="stack-list">
+              @for (t of p.tech; track t) {
+                <span class="stack-item">{{ t }}</span>
+              }
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <div class="next center">
+        <a routerLink="/contact" class="btn btn-primary">Work With Me</a>
+      </div>
+    </div>
+  </section>
+} @else if (loaded()) {
+  <section class="section">
+    <div class="container center">
+      <h1>Project not found</h1>
+      <p class="muted">This project doesn't exist or was removed.</p>
+      <a routerLink="/projects" class="btn btn-ghost">Back to projects</a>
+    </div>
+  </section>
+}

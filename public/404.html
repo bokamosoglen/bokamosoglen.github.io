@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Bokamoso Glen</title>
+  <base href="/">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    const path = location.pathname;
+    if (path !== '/' && path.toLowerCase().endsWith('.html')) {
+      location.replace('/' + path.split('/').pop().replace(/\.html$/, ''));
+    } else {
+      location.replace('/');
+    }
+  </script>
+  <link rel="canonical" href="https://bokamosoglen.github.io/">
+</head>
+<body>
+  <h1>Redirecting…</h1>
+  <noscript>
+    <p><a href="/">Go to the portfolio</a></p>
+  </noscript>
+</body>
+</html>

@@ -1,0 +1,162 @@
+.detail-head {
+  padding: 90px 0 56px;
+  color: #fff;
+}
+
+.detail-head h1 {
+  font-size: clamp(2.2rem, 5vw, 3.6rem);
+  margin-top: 8px;
+}
+
+.back-link {
+  display: inline-block;
+  color: rgba(255, 255, 255, 0.9);
+  margin-bottom: 24px;
+  font-size: 0.9rem;
+  text-decoration: none;
+}
+
+.detail-head .tag {
+  color: rgba(255, 255, 255, 0.85);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+}
+
+.tagline {
+  font-size: 1.2rem;
+  opacity: 0.92;
+  max-width: 640px;
+}
+
+.tech-list {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 16px;
+}
+
+.chip {
+  font-size: 0.75rem;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.links {
+  display: flex;
+  gap: 14px;
+  margin-top: 28px;
+  flex-wrap: wrap;
+}
+
+.detail-head .btn-primary {
+  background: #fff;
+  color: #0b2413;
+  border-color: #fff;
+}
+
+.detail-head .btn-ghost {
+  border-color: rgba(255, 255, 255, 0.5);
+  color: #fff;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 48px;
+  align-items: start;
+}
+
+.content h2 {
+  font-size: 1.6rem;
+  margin-top: 8px;
+}
+
+.content p {
+  color: var(--text-muted);
+}
+
+.features {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+
+.features li {
+  position: relative;
+  padding-left: 28px;
+  color: var(--text-muted);
+}
+
+.features li::before {
+  content: '✓';
+  position: absolute;
+  left: 0;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.sidebar {
+  display: grid;
+  gap: 20px;
+  position: sticky;
+  top: 88px;
+}
+
+.panel {
+  padding: 24px;
+}
+
+.stat {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.stat:last-of-type {
+  border-bottom: none;
+}
+
+.stat-value {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.stat-label {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.stack-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.stack-item {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.next {
+  margin-top: 56px;
+}
+
+@media (max-width: 768px) {
+  .layout {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .sidebar {
+    position: static;
+  }
+}
