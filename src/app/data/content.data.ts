@@ -56,27 +56,27 @@ export const LOCAL_PROJECTS: Project[] = [
     published: true,
   },
   {
-    id: 'devpulse',
-    title: 'DevPulse',
-    slug: 'devpulse',
-    tagline: 'DevOps Monitoring Dashboard',
+    id: 'mifano',
+    title: 'Mifano',
+    slug: 'mifano',
+    tagline: 'Design & Code Example Library',
     description:
-      'A real-time DevOps monitoring dashboard with live metrics, incident alerts and automated deployments.',
+      'A curated library of reusable design patterns, code snippets and UI examples that teams can discover, save and share.',
     longDescription:
-      'DevPulse gives engineering teams a single pane of glass over their infrastructure. It streams live CPU, memory and request metrics, raises incident alerts the moment thresholds break, and wires into CI pipelines to trigger automated deployments and rollbacks.',
-    category: 'DevOps',
-    tech: ['React', 'Go', 'Grafana', 'Prometheus', 'Kubernetes', 'Docker'],
+      'Mifano (Swahili for "examples") is a platform for collecting and sharing production-quality code and design patterns. It brings together a community of developers and designers who publish snippets, UI kits and architecture examples, with search, tagging, versioning and one-click copy into your own project.',
+    category: 'Developer Tools',
+    tech: ['Angular', 'TypeScript', 'Spring Boot', 'PostgreSQL', 'Docker', 'GitHub Actions'],
     color: '#34d399',
     features: [
-      'Live metrics streaming from multiple clusters',
-      'Anomaly-based incident alerting with paging',
-      'CI integration for automated deploys & rollbacks',
-      'Multi-environment topology map',
+      'Full-text search across code and UI examples',
+      'Tagging, collections and version history per snippet',
+      'One-click copy-to-clipboard with syntax highlighting',
+      'Community profiles, likes and quality ratings',
     ],
     highlights: [
-      { label: 'Services', value: '120 monitored' },
-      { label: 'MTTA', value: '9 min' },
-      { label: 'Deploys', value: 'Auto' },
+      { label: 'Snippets', value: '300+' },
+      { label: 'Collections', value: '50+' },
+      { label: 'Uptime', value: '99.9%' },
     ],
     links: { repo: 'https://github.com/bokamosoglen' },
     featured: true,
@@ -85,18 +85,18 @@ export const LOCAL_PROJECTS: Project[] = [
 ];
 
 export const LOCAL_SKILLS: Skill[] = [
-  { id: 'react', name: 'React', category: 'Frontend', level: 90 },
-  { id: 'angular', name: 'Angular', category: 'Frontend', level: 85 },
-  { id: 'typescript', name: 'TypeScript', category: 'Frontend', level: 88 },
-  { id: 'css', name: 'CSS / UI Engineering', category: 'Frontend', level: 92 },
-  { id: 'java', name: 'Java', category: 'Backend', level: 85 },
-  { id: 'kotlin', name: 'Kotlin', category: 'Backend', level: 80 },
-  { id: 'spring', name: 'Spring Boot', category: 'Backend', level: 80 },
-  { id: 'node', name: 'Node.js', category: 'Backend', level: 82 },
-  { id: 'postgres', name: 'PostgreSQL', category: 'Database', level: 80 },
-  { id: 'sql', name: 'SQL', category: 'Database', level: 85 },
-  { id: 'docker', name: 'Docker', category: 'DevOps', level: 75 },
-  { id: 'linux', name: 'Linux', category: 'DevOps', level: 78 },
+  { id: 'react', name: 'React', category: 'Frontend', level: 92 },
+  { id: 'angular', name: 'Angular', category: 'Frontend', level: 90 },
+  { id: 'typescript', name: 'TypeScript', category: 'Frontend', level: 90 },
+  { id: 'css', name: 'CSS / UI Engineering', category: 'Frontend', level: 94 },
+  { id: 'java', name: 'Java', category: 'Backend', level: 88 },
+  { id: 'kotlin', name: 'Kotlin', category: 'Backend', level: 82 },
+  { id: 'spring', name: 'Spring Boot', category: 'Backend', level: 85 },
+  { id: 'node', name: 'Node.js', category: 'Backend', level: 86 },
+  { id: 'postgres', name: 'PostgreSQL', category: 'Database', level: 85 },
+  { id: 'sql', name: 'SQL', category: 'Database', level: 88 },
+  { id: 'docker', name: 'Docker', category: 'DevOps', level: 80 },
+  { id: 'linux', name: 'Linux', category: 'DevOps', level: 82 },
 ];
 
 export const LOCAL_EXPERIENCE: Experience[] = [
@@ -104,11 +104,21 @@ export const LOCAL_EXPERIENCE: Experience[] = [
     id: 'freelance',
     role: 'Freelance Full-Stack Developer',
     company: 'Glen Tech',
-    period: 'Present',
+    period: '2023 – Present',
     description:
-      'Designing and building web applications for clients — from product UI/UX through to scalable backend systems.',
+      'Delivering end-to-end web products for clients — product strategy, UI/UX design and scalable full-stack implementation with React, Angular, Spring Boot and PostgreSQL.',
     tech: ['React', 'Angular', 'Spring Boot', 'PostgreSQL'],
     current: true,
+  },
+  {
+    id: 'swd',
+    role: 'Software Developer (Contract)',
+    company: 'Independent Projects',
+    period: '2022 – 2023',
+    description:
+      'Built and shipped small-to-medium web applications, including e-commerce, collaboration and developer-tooling products. Owned architecture, testing and deployment.',
+    tech: ['TypeScript', 'Node.js', 'PostgreSQL', 'Docker'],
+    current: false,
   },
 ];
 
@@ -116,22 +126,22 @@ export const LOCAL_EDUCATION: Education[] = [
   {
     id: 'tut',
     school: 'Tshwane University of Technology',
-    qualification: 'Information Technology (Development)',
+    qualification: 'National Diploma: Information Technology (Development)',
     period: 'In Progress',
     description:
-      'Specialising in software development, web engineering and systems analysis.',
+      'Specialising in software engineering, web development and systems analysis — applying theory to production-grade projects.',
   },
 ];
 
 export const PROFILE = {
   name: 'Bokamoso Glen',
-  tagline: 'Full-Stack Developer & UI/UX Designer',
+  tagline: 'Full-Stack Developer & UI/UX Engineer',
   brand: 'Glen Tech',
   location: 'Witbank, South Africa',
   email: 'bokamosoglen2@gmail.com',
   whatsapp: 'https://wa.me/27714662200',
   github: 'https://github.com/bokamosoglen',
   linkedin: 'https://www.linkedin.com/in/bokamoso-nchabeleng-ab195631a',
-  bio: 'I design and build digital products that feel effortless and work beautifully. My work spans the full stack — from pixel-perfect interfaces to the databases and APIs behind them.',
+  bio: 'I design and build production-grade digital products across the full stack. Over the past few years I have shipped real-world applications — collaboration tools, e-commerce platforms and developer products — owning everything from interface design and frontend architecture to APIs, databases and deployment.',
   resume: undefined as string | undefined,
 };

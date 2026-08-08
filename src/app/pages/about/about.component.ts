@@ -21,7 +21,7 @@ export class AboutComponent implements OnInit {
   async ngOnInit(): Promise<void> {
     this.meta.setPage(
       'About',
-      'Learn more about Bokamoso Glen — full-stack developer and UI/UX designer based in Witbank, South Africa.',
+      'Learn more about Bokamoso Glen — an experienced full-stack developer and UI/UX engineer based in Witbank, South Africa.',
       '/about',
     );
     const [skills, experience, education] = await Promise.all([

@@ -7,6 +7,12 @@ import { Project, Skill, Experience, Education, ContactMessage } from '../../../
 
 type Tab = 'projects' | 'skills' | 'experience' | 'education' | 'messages';
 
+const ROLE_TABS: Record<string, Tab[]> = {
+  ADMIN: ['projects', 'skills', 'experience', 'education', 'messages'],
+  EDITOR: ['projects', 'skills', 'experience', 'education'],
+  VIEWER: ['projects', 'skills', 'experience', 'education'],
+};
+
 @Component({
   selector: 'app-dashboard',
   imports: [FormsModule],
@@ -15,6 +21,10 @@ type Tab = 'projects' | 'skills' | 'experience' | 'education' | 'messages';
 })
 export class DashboardComponent implements OnInit {
   readonly tab = signal<Tab>('projects');
+
+  get role() {
+    return this.auth.role();
+  }
 
   readonly projects = signal<Project[]>([]);
   readonly skills = signal<Skill[]>([]);
@@ -40,6 +50,18 @@ export class DashboardComponent implements OnInit {
     await this.reload();
   }
 
+  get canWrite(): boolean {
+    return this.auth.hasRole('ADMIN', 'EDITOR');
+  }
+
+  get canDelete(): boolean {
+    return this.auth.hasRole('ADMIN');
+  }
+
+  get canViewMessages(): boolean {
+    return this.auth.hasRole('ADMIN');
+  }
+
   private blankProject(): Project {
     return {
       id: '',
@@ -62,7 +84,7 @@ export class DashboardComponent implements OnInit {
       this.admin.listSkills(),
       this.admin.listExperience(),
       this.admin.listEducation(),
-      this.admin.listMessages().catch(() => []),
+      this.canViewMessages ? this.admin.listMessages().catch(() => []) : Promise.resolve([]),
     ]);
     this.projects.set(projects);
     this.skills.set(skills);
@@ -72,7 +94,10 @@ export class DashboardComponent implements OnInit {
   }
 
   setTab(t: Tab): void {
-    this.tab.set(t);
+    const allowed = ROLE_TABS[this.role ?? 'VIEWER'] ?? [];
+    if (allowed.includes(t)) {
+      this.tab.set(t);
+    }
   }
 
   logout(): void {
@@ -98,26 +123,31 @@ export class DashboardComponent implements OnInit {
   }
 
   async deleteProject(id: string): Promise<void> {
+    if (!this.canDelete) return;
     await this.admin.deleteProject(id);
     await this.reload();
   }
 
   async toggleFeatured(p: Project): Promise<void> {
+    if (!this.canWrite) return;
     await this.admin.saveProject({ ...p, featured: !p.featured });
     await this.reload();
   }
 
   async deleteSkill(id: string): Promise<void> {
+    if (!this.canDelete) return;
     await this.admin.deleteSkill(id);
     await this.reload();
   }
 
   async deleteExperience(id: string): Promise<void> {
+    if (!this.canDelete) return;
     await this.admin.deleteExperience(id);
     await this.reload();
   }
 
   async deleteEducation(id: string): Promise<void> {
+    if (!this.canDelete) return;
     await this.admin.deleteEducation(id);
     await this.reload();
   }

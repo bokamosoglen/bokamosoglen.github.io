@@ -21,8 +21,8 @@ export class MetaService {
 
   setHome(): void {
     this.setPage(
-      'Bokamoso Glen — Full-Stack Developer & UI/UX Designer',
-      'Full-stack developer and UI/UX designer crafting beautiful, functional digital products.',
+      'Bokamoso Glen — Full-Stack Developer & UI/UX Engineer',
+      'Experienced full-stack developer and UI/UX engineer building production-grade digital products.',
       '/',
     );
   }
